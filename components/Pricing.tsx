@@ -56,7 +56,7 @@ export default function Pricing() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="pricing" className="px-6 md:px-10 py-24 md:py-32 border-t border-gray-100" ref={ref}>
+    <section id="pricing" className="px-6 md:px-10 py-28 md:py-40 border-t border-gray-200 bg-gray-50" ref={ref}>
       <div className="max-w-7xl mx-auto">
         <motion.p
           initial={{ opacity: 0 }}
@@ -71,7 +71,7 @@ export default function Pricing() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="font-extrabold tracking-[-0.03em] leading-[0.95] text-[#0a0a0a] mb-14"
-          style={{ fontSize: "clamp(2.2rem, 5vw, 4.5rem)" }}
+          style={{ fontSize: "clamp(2.4rem, 5vw, 5rem)" }}
         >
           Simple, honest pricing.
         </motion.h2>

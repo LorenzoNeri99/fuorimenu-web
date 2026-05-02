@@ -25,51 +25,42 @@ export default function Process() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section className="px-6 md:px-10 py-24 md:py-32 border-t border-gray-100" ref={ref}>
+    <section className="px-6 md:px-10 py-28 md:py-40 border-t border-gray-200" ref={ref}>
       <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-[0.35fr_1fr] gap-12 md:gap-20">
-          {/* Label */}
-          <div>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : {}}
-              transition={{ duration: 0.5 }}
-              className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-400 mt-1"
-            >
-              Process
-            </motion.p>
-          </div>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.5 }}
+          className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-400 mb-5"
+        >
+          Process
+        </motion.p>
+        <motion.h2
+          initial={{ opacity: 0, y: 24 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="font-extrabold tracking-[-0.03em] leading-[0.95] text-[#0a0a0a] mb-16"
+          style={{ fontSize: "clamp(2.4rem, 5vw, 5rem)" }}
+        >
+          Prepared structure,<br className="hidden md:block" /> custom finish.
+        </motion.h2>
 
-          {/* Content */}
-          <div>
-            <motion.h2
-              initial={{ opacity: 0, y: 24 }}
+        <div className="grid sm:grid-cols-3 gap-px bg-gray-200 border border-gray-200">
+          {steps.map((step, i) => (
+            <motion.div
+              key={step.n}
+              initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="font-extrabold tracking-[-0.03em] leading-[0.95] text-[#0a0a0a] mb-14"
-              style={{ fontSize: "clamp(2.2rem, 5vw, 4.5rem)" }}
+              transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
+              className="bg-white p-9 md:p-12"
             >
-              Prepared structure,<br />custom finish.
-            </motion.h2>
-
-            <div className="grid sm:grid-cols-3 gap-px bg-gray-100 border border-gray-100">
-              {steps.map((step, i) => (
-                <motion.div
-                  key={step.n}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                  className="bg-white p-7 md:p-9"
-                >
-                  <span className="text-sm font-bold text-gray-200 font-mono">{step.n}</span>
-                  <h3 className="mt-6 font-bold text-[#0a0a0a] text-lg leading-tight mb-3">
-                    {step.title}
-                  </h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{step.body}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
+              <span className="text-2xl font-extrabold text-gray-100 font-mono">{step.n}</span>
+              <h3 className="mt-8 font-bold text-[#0a0a0a] text-xl leading-tight mb-4">
+                {step.title}
+              </h3>
+              <p className="text-gray-500 text-sm leading-relaxed">{step.body}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

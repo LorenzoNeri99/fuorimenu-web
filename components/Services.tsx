@@ -56,41 +56,42 @@ export default function Services() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="services" className="px-6 md:px-10 py-24 md:py-32 border-t border-gray-100" ref={ref}>
+    <section id="services" className="px-6 md:px-10 py-28 md:py-40 border-t border-gray-200 bg-gray-50" ref={ref}>
       <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-[1fr_1.4fr] gap-16 md:gap-24">
-          {/* Left */}
-          <div>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : {}}
-              transition={{ duration: 0.5 }}
-              className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-400 mb-4"
-            >
-              Services
-            </motion.p>
+        {/* Top header */}
+        <div className="mb-16 md:mb-20">
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.5 }}
+            className="text-xs font-semibold tracking-[0.2em] uppercase text-gray-400 mb-5"
+          >
+            Services
+          </motion.p>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <motion.h2
               initial={{ opacity: 0, y: 24 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="font-extrabold tracking-[-0.03em] leading-[0.95] text-[#0a0a0a] mb-6"
-              style={{ fontSize: "clamp(2.2rem, 5vw, 4.5rem)" }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              className="font-extrabold tracking-[-0.03em] leading-[0.95] text-[#0a0a0a]"
+              style={{ fontSize: "clamp(2.4rem, 5vw, 5rem)" }}
             >
-              Three ways to work with us.
+              Three ways to<br />work with us.
             </motion.h2>
             <motion.p
               initial={{ opacity: 0 }}
               animate={inView ? { opacity: 1 } : {}}
               transition={{ duration: 0.6, delay: 0.15 }}
-              className="text-gray-500 text-base leading-relaxed max-w-sm"
+              className="text-gray-500 text-base leading-relaxed max-w-sm md:text-right"
             >
               We build websites shaped around how restaurants actually work —
               then keep them accurate as your business changes.
             </motion.p>
           </div>
+        </div>
 
-          {/* Right — accordion */}
-          <div className="flex flex-col divide-y divide-gray-100 border-t border-gray-100">
+        {/* Accordion — full width */}
+        <div className="flex flex-col divide-y divide-gray-200 border-t border-b border-gray-200 bg-white">
             {services.map((s, i) => (
               <motion.div
                 key={s.id}
@@ -100,7 +101,7 @@ export default function Services() {
               >
                 <button
                   onClick={() => setOpen(open === s.id ? null : s.id)}
-                  className="w-full flex items-center justify-between py-5 text-left group"
+                  className="w-full flex items-center justify-between py-6 text-left group"
                 >
                   <div className="flex items-center gap-4">
                     <span className="text-xs text-gray-300 font-mono">0{i + 1}</span>
@@ -159,8 +160,8 @@ export default function Services() {
               </motion.div>
             ))}
           </div>
-        </div>
       </div>
     </section>
   );
 }
+
